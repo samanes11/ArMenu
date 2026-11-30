@@ -22,7 +22,7 @@ export function DishGrid({
             key={dish.id}
             className="rise-in"
             style={{ ["--delay" as string]: `${100 + Math.min(i, 10) * 35}ms` }}
-          >
+          >yohooo
             <DishCard
               unit={unit}
               dish={dish}
