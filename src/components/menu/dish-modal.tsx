@@ -270,9 +270,10 @@ export function DishModal({
               aria-label={
                 dish.available ? "افزودن به یادداشت" : "این غذا موجود نیست"
               }
-              className="pressable relative flex h-12 w-12 items-center justify-center rounded-full bg-gold-400 text-black disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40"
+              className="pressable relative flex h-12 items-center justify-center gap-2 rounded-full bg-gold-400 px-4 text-black disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/40"
             >
               <ClipboardPlus size={21} />
+              <span className="whitespace-nowrap text-[14px] font-vazir font-bold">افزودن</span>
               {dish.available && qty > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[11px] font-bold text-gold-400">
                   {qty.toLocaleString("fa-IR")}
