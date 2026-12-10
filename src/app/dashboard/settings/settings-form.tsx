@@ -16,6 +16,7 @@ export function SettingsForm({
   address,
   logoUrl,
   currency,
+  qrTargetUrl,
 }: {
   name: string;
   description: string;
@@ -23,6 +24,7 @@ export function SettingsForm({
   address: string;
   logoUrl: string;
   currency: "TOMAN" | "RIAL";
+  qrTargetUrl: string;
 }) {
   const [state, formAction, pending] = useActionState(updateRestaurantAction, undefined);
   const [isRial, setIsRial] = useState(currency === "RIAL");
@@ -44,6 +46,9 @@ export function SettingsForm({
         </Field>
         <Field label="آدرس">
           <Textarea name="address" defaultValue={address} rows={2} />
+        </Field>
+        <Field label="آدرس مقصد QR کد (اختیاری؛ خالی بگذارید تا از آدرس پیش‌فرض سایت استفاده شود)">
+          <Input name="qrTargetUrl" type="url" dir="ltr" defaultValue={qrTargetUrl} placeholder="https://example.com" />
         </Field>
 
         <div className="flex items-center justify-between gap-3 rounded-xl border border-border p-3">

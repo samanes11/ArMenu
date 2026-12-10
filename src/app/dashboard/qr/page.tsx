@@ -10,10 +10,10 @@ export default async function QrPage() {
   const session = await getSession();
   await connectDB();
 
-  const restaurant = await Restaurant.findById(session!.restaurantId).select("name").lean();
+  const restaurant = await Restaurant.findById(session!.restaurantId).select("name qrTargetUrl").lean();
   if (!restaurant) return null;
 
-  const menuUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const menuUrl = restaurant.qrTargetUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const qrDataUrl = await QRCode.toDataURL(menuUrl, { width: 480, margin: 2 });
 
   return (

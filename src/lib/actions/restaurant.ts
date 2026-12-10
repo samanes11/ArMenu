@@ -60,6 +60,10 @@ export async function updateRestaurantAction(
   if (currency && currency !== "TOMAN" && currency !== "RIAL")
     return { error: "واحد پول نامعتبر است." };
 
+  const qrTargetUrl = String(formData.get("qrTargetUrl") || "").trim();
+  if (qrTargetUrl && !/^https?:\/\//i.test(qrTargetUrl))
+    return { error: "آدرس QR باید با http:// یا https:// شروع شود." };
+
   await connectDB();
   const logo = formData.get("logo") as File | null;
   const logoUrl =
@@ -72,6 +76,7 @@ export async function updateRestaurantAction(
     description: String(formData.get("description") || ""),
     phone: String(formData.get("phone") || "").trim(),
     address: String(formData.get("address") || "").trim(),
+    qrTargetUrl,
     ...(logoUrl ? { logoUrl } : {}),
     ...(themeColor ? { themeColor } : {}),
     ...(currency ? { currency } : {}),

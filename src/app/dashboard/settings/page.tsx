@@ -26,6 +26,7 @@ export default async function SettingsPage() {
         address={restaurant.address || ""}
         logoUrl={restaurant.logoUrl || ""}
         currency={restaurant.currency}
+        qrTargetUrl={restaurant.qrTargetUrl || ""}
       />
       <PresetPicker
         active={

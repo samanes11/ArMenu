@@ -34,6 +34,7 @@ const restaurantSchema = new Schema(
     lineColor: { type: String, default: "#333333" },
     mutedText: { type: String, default: "#9b9b9b" },
     menuBg: { type: String, default: "#000000" },
+    qrTargetUrl: { type: String, default: "" },
   },
   { timestamps: true },
 );
