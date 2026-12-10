@@ -47,7 +47,7 @@ export function SettingsForm({
         <Field label="آدرس">
           <Textarea name="address" defaultValue={address} rows={2} />
         </Field>
-        <Field label="آدرس مقصد QR کد (اختیاری؛ خالی بگذارید تا از آدرس پیش‌فرض سایت استفاده شود)">
+        <Field label="آدرس مقصد QR کد (اختیاری؛ با تغییر این آدرس، QR چاپ‌شده عوض نمی‌شود و اسکن بعدی به آدرس جدید می‌رود. خالی یعنی صفحه‌ی اصلی منو)">
           <Input name="qrTargetUrl" type="url" dir="ltr" defaultValue={qrTargetUrl} placeholder="https://example.com" />
         </Field>
 

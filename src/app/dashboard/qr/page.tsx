@@ -10,10 +10,13 @@ export default async function QrPage() {
   const session = await getSession();
   await connectDB();
 
-  const restaurant = await Restaurant.findById(session!.restaurantId).select("name qrTargetUrl").lean();
+  const restaurant = await Restaurant.findById(session!.restaurantId).select("name").lean();
   if (!restaurant) return null;
 
-  const menuUrl = restaurant.qrTargetUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  // The QR always encodes this stable /go link, so the printed code never
+  // changes; /go redirects to the target address saved in settings.
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const menuUrl = `${siteUrl}/go`;
   const qrDataUrl = await QRCode.toDataURL(menuUrl, { width: 480, margin: 2 });
 
   return (
