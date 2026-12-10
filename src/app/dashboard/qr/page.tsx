@@ -1,4 +1,5 @@
 import QRCode from "qrcode";
+import { headers } from "next/headers";
 import { getSession } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Restaurant } from "@/lib/models/Restaurant";
@@ -10,13 +11,19 @@ export default async function QrPage() {
   const session = await getSession();
   await connectDB();
 
-  const restaurant = await Restaurant.findById(session!.restaurantId).select("name").lean();
+  const restaurant = await Restaurant.findById(session!.restaurantId).select("name qrTargetUrl").lean();
   if (!restaurant) return null;
 
   // The QR always encodes this stable /go link, so the printed code never
   // changes; /go redirects to the target address saved in settings.
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-  const menuUrl = `${siteUrl}/go`;
+  // Build it from the actual request host (not an env var), so the QR always
+  // points at the real domain serving this page.
+  const h = await headers();
+  const host = h.get("x-forwarded-host") || h.get("host") || "localhost:3000";
+  const proto =
+    h.get("x-forwarded-proto") ||
+    (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
+  const menuUrl = `${proto}://${host}/go`;
   const qrDataUrl = await QRCode.toDataURL(menuUrl, { width: 480, margin: 2 });
 
   return (
@@ -31,6 +38,12 @@ export default async function QrPage() {
       </div>
 
       <p dir="ltr" className="text-caption text-white/45">{menuUrl}</p>
+      <p className="no-print text-caption text-white/60">
+        مقصد فعلی اسکن:{" "}
+        <span dir="ltr" className="text-gold-400">
+          {restaurant.qrTargetUrl || "صفحه‌ی اصلی منو"}
+        </span>
+      </p>
 
       <div className="no-print flex gap-3">
         <PrintButton />
